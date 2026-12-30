@@ -1,0 +1,26 @@
+{
+  "name": "soreya-compute",
+  "version": "0.1.0",
+  "description": "Tested GPU workload templates, a hardened boot script and exact billing maths for rented machines",
+  "type": "module",
+  "license": "UNLICENSED",
+  "homepage": "https://soreya.run",
+  "repository": "github:soreyalabs/soreya-compute",
+  "engines": { "node": ">=20" },
+  "exports": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": { "soreya-compute": "dist/cli.js" },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc",
+    "test": "node --import tsx --test test/*.test.ts",
+    "test:images": "node --import tsx src/cli.ts images"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "tsx": "^4.23.0",
+    "typescript": "^5"
+  }
+}
