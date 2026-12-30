@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/soreyalabs/soreya-compute/actions/workflows/test.yml"><img src="https://github.com/soreyalabs/soreya-compute/actions/workflows/test.yml/badge.svg" alt="Test status"></a>
   <a href="src/templates.ts"><img src="https://img.shields.io/badge/Templates-5_tested-55E6A5?style=flat-square&labelColor=171717" alt="Templates: 5 tested"></a>
-  <a href="package.json"><img src="https://img.shields.io/badge/Node.js-20%2B-F5F5F5?style=flat-square&labelColor=171717" alt="Node.js: 20%2B"></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/Node.js-20%2B-F5F5F5?style=flat-square&labelColor=171717" alt="Node.js: 20 or newer"></a>
 </p>
 
 
@@ -35,14 +35,11 @@ The images start their apps as root and leave the provider's API key where the r
 
 ```mermaid
 flowchart TD
-    A[Container starts as root] --> B[Keep the renter's SSH key and app passwords, drop every other secret]
-    B --> C[Create an ordinary user, lock root]
-    C --> D[Strip setuid bits and file capabilities]
-    D --> E{Can the renter write to storage?}
-    E -- no, after 6 tries --> F[Exit. SSH never opens, so nothing is billed]
-    E -- yes --> G[SSH for that user only, by key only]
-    G --> H[Start the apps as the renter, with no capabilities]
-    H --> I[Root only sleeps]
+    A["Root: drop every secret but the renter's own"] --> B["Create an ordinary user, lock root, strip setuid"]
+    B --> E{Storage writable?}
+    E -- no --> F["Exit before SSH opens: nothing is billed"]
+    E -- yes --> G["SSH by key, for that user only"]
+    G --> H["Apps start as the renter, without capabilities"]
 ```
 
 CI runs it in a fresh Ubuntu container and signs in over SSH as the renter: see [`test/boot.sh`](test/boot.sh).
