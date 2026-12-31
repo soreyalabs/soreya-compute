@@ -8,6 +8,11 @@
   <a href="package.json"><img src="https://img.shields.io/badge/Node.js-20%2B-F5F5F5?style=flat-square&labelColor=171717" alt="Node.js: 20 or newer"></a>
 </p>
 
+**$SORE contract address on X Layer**
+
+```
+0xBE8BD43cF1258C0Eb0fFB162c68c2De209434d9f
+```
 
 GPU workload templates, the boot script that makes a rented machine safe to hand over, and the maths that bills it by the second. [SOREYA GPU Cloud](https://soreya.run/compute) starts its machines with this code, on Runpod.
 
